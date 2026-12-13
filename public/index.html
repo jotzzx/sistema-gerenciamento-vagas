@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema para gerenciamento de vagas de emprego do setor de Recursos Humanos.">
+  <title>Gestão de Vagas | Recursos Humanos</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <div>
+        <span class="marca">RH • GESTÃO</span>
+        <h1>Gerenciamento de vagas</h1>
+        <p>Cadastre e acompanhe as oportunidades de emprego.</p>
+      </div>
+      <span class="topo-icone" aria-hidden="true">RH</span>
+    </div>
+  </header>
+
+  <main class="container principal">
+    <section class="resumo" aria-label="Resumo das vagas">
+      <article class="resumo-card">
+        <span class="resumo-label">Total de vagas</span>
+        <strong id="total-vagas">0</strong>
+      </article>
+      <article class="resumo-card">
+        <span class="resumo-label">Em aberto</span>
+        <strong id="vagas-abertas">0</strong>
+      </article>
+      <article class="resumo-card">
+        <span class="resumo-label">Preenchidas</span>
+        <strong id="vagas-preenchidas">0</strong>
+      </article>
+    </section>
+
+    <section class="painel">
+      <div class="secao-cabecalho">
+        <div>
+          <h2 id="titulo-formulario">Cadastrar nova vaga</h2>
+          <p>Preencha os dados da oportunidade.</p>
+        </div>
+      </div>
+
+      <form id="form-vaga">
+        <input type="hidden" id="vaga-id">
+        <div class="form-grid">
+          <label class="campo campo-largo">
+            Descrição do cargo *
+            <input id="descricao-cargo" name="descricao_cargo" maxlength="120" required placeholder="Ex.: Assistente administrativo">
+          </label>
+
+          <label class="campo">
+            Remuneração mensal (R$) *
+            <input id="remuneracao" name="remuneracao" type="number" min="0" step="0.01" required placeholder="Ex.: 2500">
+          </label>
+
+          <label class="campo">
+            Local de trabalho *
+            <input id="local-trabalho" name="local_trabalho" maxlength="160" required placeholder="Ex.: Catalão - GO">
+          </label>
+
+          <label class="campo campo-largo">
+            Requisitos obrigatórios *
+            <textarea id="requisitos-obrigatorios" name="requisitos_obrigatorios" rows="3" required placeholder="Informe os requisitos necessários para a vaga."></textarea>
+          </label>
+
+          <label class="campo campo-largo">
+            Requisitos desejáveis
+            <textarea id="requisitos-desejaveis" name="requisitos_desejaveis" rows="2" placeholder="Informe os requisitos que seriam um diferencial."></textarea>
+          </label>
+
+          <label class="campo campo-largo">
+            Benefícios
+            <textarea id="beneficios" name="beneficios" rows="2" placeholder="Ex.: Vale-transporte e vale-alimentação."></textarea>
+          </label>
+
+          <label class="campo campo-status">
+            Situação da vaga
+            <select id="preenchida" name="preenchida">
+              <option value="false">Em aberto</option>
+              <option value="true">Preenchida</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="acoes-formulario">
+          <button class="botao botao-principal" type="submit" id="botao-salvar">Cadastrar vaga</button>
+          <button class="botao botao-secundario oculto" type="button" id="botao-cancelar">Cancelar edição</button>
+        </div>
+      </form>
+      <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="painel">
+      <div class="secao-cabecalho lista-cabecalho">
+        <div>
+          <h2>Vagas cadastradas</h2>
+          <p>Consulte, edite ou remova oportunidades.</p>
+        </div>
+        <button class="botao botao-secundario" id="botao-atualizar" type="button">Atualizar lista</button>
+      </div>
+      <div id="lista-vagas" class="lista-vagas">
+        <p class="estado-vazio">Carregando vagas...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">Sistema de Gerenciamento de Vagas • Projeto acadêmico</div>
+  </footer>
+</body>
+</html>
